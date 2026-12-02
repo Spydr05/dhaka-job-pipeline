@@ -27,7 +27,7 @@ except ImportError:
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 # ==========================================
-# CORE CONSTANTS (PREFERENCE-FREE)
+# CORE ENGINE CONSTANTS (NO EMPLOYER OR ROLE TARGETS)
 # ==========================================
 load_dotenv()
 
@@ -35,22 +35,12 @@ CONFIG_PATH = os.environ.get("JOB_BOT_CONFIG", "config.json")
 DB_PATH = os.environ.get("JOB_BOT_DB", "jobs.db")
 DHAKA_TZ = timezone(timedelta(hours=6))
 
-AGGREGATOR_COMPANIES = (
+DEFAULT_AGGREGATORS = (
     "nextjobz",
     "bdjobs",
     "skill.jobs",
     "dhakacareers",
     "jobxprss",
-)
-
-MIRROR_DOMAINS = (
-    "dohaj.com",
-    "tbsgraduates.net",
-    "excellencebangladesh.com",
-    "dhakacareers.com",
-    "ezjobsbangla.com",
-    "skill.jobs",
-    "thecvguy.net",
 )
 
 CLOSED_PHRASES = (
@@ -65,153 +55,6 @@ CLOSED_PHRASES = (
     "deadline over",
     "আবেদনের সময় শেষ",
     "মেয়াদ উত্তীর্ণ",
-)
-
-DIRECT_CAREER_PAGES = [
-    {
-        "company": "Eskayef Pharmaceuticals",
-        "url": "https://skfbd.com/career",
-        "job_path_hints": ("/career/",),
-        "require_bd_text": False,
-    },
-    {
-        "company": "Robi Axiata",
-        "url": "https://www.robicareer.com/job-portal",
-        "job_path_hints": ("/job", "job-details", "vacancy"),
-        "require_bd_text": False,
-    },
-    {
-        "company": "BAT Bangladesh",
-        "url": "https://careers.bat.com/en/location/bangladesh-jobs/1045/1210997/2",
-        "job_path_hints": ("/en/job/", "/job/"),
-        "require_bd_text": True,
-    },
-    {
-        "company": "Pathao",
-        "url": "https://careers.pathao.com/blog/jobs/",
-        "job_path_hints": ("/blog/jobs/", "/jobs/"),
-        "require_bd_text": False,
-    },
-    {
-        "company": "Square Pharmaceuticals",
-        "url": "https://www.squarepharma.com.bd/career.php",
-        "job_path_hints": ("career", "job"),
-        "require_bd_text": False,
-    },
-    {
-        "company": "Renata PLC",
-        "url": "https://renata-ltd.com/career/",
-        "job_path_hints": ("career", "job"),
-        "require_bd_text": False,
-    },
-]
-
-BANK_DOMAINS = [
-    "bracbank.com",
-    "bracbank.taleo.net",
-    "citybankplc.com",
-    "ebl.bdjobs.com",
-    "dutchbanglabank.com",
-    "primebank.com.bd",
-    "mutualtrustbank.com",
-    "ucb.com.bd",
-    "bankasia-bd.com",
-    "dhakabankltd.com",
-    "pubalibangla.com",
-    "erecruitment.bb.org.bd",
-    "jobs.standardchartered.com",
-    "mycareer.hsbc.com",
-]
-
-GLOBAL_MNC_DOMAINS = [
-    "careers.unilever.com",
-    "careers.bat.com",
-    "careers.chevron.com",
-    "careers.dhl.com",
-    "jobs.jti.com",
-    "uber.com",
-    "marico.com",
-    "careers.reckitt.com",
-    "boards.greenhouse.io",
-    "jobs.lever.co",
-    "myworkdayjobs.com",
-    "jobs.smartrecruiters.com",
-]
-
-LOCAL_COMPANY_DOMAINS = [
-    "robicareer.com",
-    "grameenphone.com",
-    "banglalink.net",
-    "fa-esth-saasfaprod1.fa.ocs.oraclecloud.com",
-    "bkash.com",
-    "nagad.com.bd",
-    "careers.pathao.com",
-    "chaldal.com",
-    "shopup.org",
-    "careers.brac.net",
-    "skfbd.com",
-    "squarepharma.com.bd",
-    "inceptapharma.com",
-    "renata-ltd.com",
-    "beximcopharma.com",
-    "aci-bd.com",
-    "waltonbd.com",
-    "mghgroup.com",
-    "mgi.org",
-    "rancon.com.bd",
-    "rancondevelopments.com",
-    "nestle.com.bd",
-    "bergerbd.com",
-    "dohaj.com",
-    "tbsgraduates.net",
-    "excellencebangladesh.com",
-    "dhakacareers.com",
-]
-
-FRIENDLY_DOMAIN_NAMES = {
-    "bb.org.bd": "Bangladesh Bank",
-    "skfbd.com": "Eskayef Pharmaceuticals",
-    "robicareer.com": "Robi Axiata",
-    "grameenphone.com": "Grameenphone",
-    "banglalink.net": "Banglalink",
-    "fa-esth-saasfaprod1.fa.ocs.oraclecloud.com": "Banglalink",
-    "bkash.com": "bKash",
-    "nagad.com.bd": "Nagad",
-    "careers.pathao.com": "Pathao",
-    "pathao.com": "Pathao",
-    "careers.unilever.com": "Unilever Bangladesh",
-    "careers.bat.com": "BAT Bangladesh",
-    "batbangladesh.com": "BAT Bangladesh",
-    "careers.chevron.com": "Chevron Bangladesh",
-    "bangladesh.chevron.com": "Chevron Bangladesh",
-    "careers.dhl.com": "DHL Bangladesh",
-    "jobs.jti.com": "JTI Bangladesh",
-    "uber.com": "Uber Bangladesh",
-    "marico.com": "Marico Bangladesh",
-    "careers.reckitt.com": "Reckitt Bangladesh",
-    "nestle.com.bd": "Nestlé Bangladesh",
-    "bergerbd.com": "Berger Paints Bangladesh",
-    "mghgroup.com": "MGH Group",
-    "mgi.org": "Meghna Group (MGI)",
-    "rancon.com.bd": "Rancon Holdings",
-    "rancondevelopments.com": "Rancon Developments",
-    "squarepharma.com.bd": "Square Pharmaceuticals",
-    "inceptapharma.com": "Incepta Pharmaceuticals",
-    "renata-ltd.com": "Renata PLC",
-    "beximcopharma.com": "Beximco Pharmaceuticals",
-    "aci-bd.com": "ACI Limited",
-    "waltonbd.com": "Walton",
-    "jobs.standardchartered.com": "Standard Chartered",
-    "mycareer.hsbc.com": "HSBC Bangladesh",
-}
-
-KNOWN_EMPLOYERS = (
-    "Unilever", "Grameenphone", "Robi", "Banglalink", "Marico", "BAT Bangladesh",
-    "British American Tobacco", "Chevron", "DHL", "Pathao", "Uber", "bKash",
-    "Nagad", "JTI", "MGH Group", "Meghna Group", "Rancon", "Eskayef",
-    "Square Pharmaceuticals", "Incepta", "Renata", "Beximco", "Nestle", "Nestlé",
-    "Reckitt", "Berger", "Standard Chartered", "HSBC", "BRAC Bank", "City Bank",
-    "Eastern Bank", "Dutch-Bangla Bank", "Prime Bank", "Mutual Trust Bank",
 )
 
 HEADERS = {
@@ -240,9 +83,7 @@ BANGLA_MONTHS = {
 
 BASE_BANGLA_GLOSSARY = {
     "নিয়োগ বিজ্ঞপ্তি": "Job Circular",
-    "সরকারি চাকরি": "Government Job",
-    "বাংলাদেশ ব্যাংক": "Bangladesh Bank",
-    "ব্যাংক": "Bank",
+    "সরকারি চাকরি": "Public Sector Job",
     "কর্মকর্তা": "Officer",
     "ঢাকা": "Dhaka",
     "গ্রেড-৯": "Grade-9",
@@ -260,13 +101,13 @@ def now_dhaka() -> datetime:
 
 def load_config(path: str) -> dict:
     if not os.path.exists(path):
-        print(f"Missing {path}. Copy config.example.json to {path} and customize your preferences.")
+        print(f"Missing {path}. Copy config.example.json to {path} and configure your targets.")
         sys.exit(1)
     with open(path, "r", encoding="utf-8") as f:
         return json.load(f)
 
 
-def build_or_clause(terms: list[str], fallback: str = "Officer") -> str:
+def build_or_clause(terms: list[str], fallback: str = "Executive") -> str:
     cleaned = [t.strip() for t in terms if t and t.strip()]
     if not cleaned:
         cleaned = [fallback]
@@ -328,7 +169,7 @@ def translate_bn_to_en(text: str, max_len: int = 1200, extra_glossary: dict | No
 
 
 # ==========================================
-# DATABASE (DEDUPLICATION & DAILY RUN LOG)
+# DATABASE (DEDUPLICATION & RUN TELEMETRY)
 # ==========================================
 def init_db():
     with sqlite3.connect(DB_PATH) as conn:
@@ -412,7 +253,7 @@ def get_sent_count_last_days(days: int = 7) -> int:
 
 
 # ==========================================
-# HELPER FILTERS & ACTIVE-HIRING CHECK
+# HELPER FILTERS, PARSERS & LIVE VERIFICATION
 # ==========================================
 def is_valid_location(loc: str, allowed_locations: list[str]) -> bool:
     if not loc or not allowed_locations:
@@ -436,14 +277,16 @@ def passes_quick_filter(job: dict, config: dict) -> bool:
     return True
 
 
-def is_aggregator_company(company: str) -> bool:
+def is_aggregator_company(company: str, config: dict) -> bool:
     comp_l = (company or "").strip().lower()
-    return any(agg in comp_l for agg in AGGREGATOR_COMPANIES)
+    aggregators = config.get("sources", {}).get("aggregator_names", DEFAULT_AGGREGATORS)
+    return any(agg.lower() in comp_l for agg in aggregators)
 
 
-def is_mirror_url(url: str) -> bool:
+def is_mirror_url(url: str, config: dict) -> bool:
     host = urlparse(url).netloc.lower()
-    return any(m in host for m in MIRROR_DOMAINS)
+    mirrors = config.get("sources", {}).get("mirror_domains", [])
+    return any(m.lower() in host for m in mirrors)
 
 
 def parse_single_date(raw_date: str):
@@ -546,27 +389,27 @@ def extract_nextjobz_url(raw_html: str) -> str | None:
     return match.group(0) if match else None
 
 
-def guess_company_from_text(text: str) -> str | None:
+def guess_company_from_text(text: str, config: dict) -> str | None:
     text_l = (text or "").lower()
-    for emp in KNOWN_EMPLOYERS:
+    for emp in config.get("known_employers", []):
         if emp.lower() in text_l:
             return emp
 
     patterns = (
         r"(?:Company|Employer|Organization|Ministry|Authority)\s*[:\-]\s*([A-Z][A-Za-z0-9 &.,'()-]{2,50})",
-        r"\bat\s+([A-Z][A-Za-z0-9 &.,'-]{2,40}(?:\s+(?:Ltd\.?|Limited|PLC|Bank|Group|Bangladesh|Authority|Commission))?)",
+        r"\bat\s+([A-Z][A-Za-z0-9 &.,'-]{2,40}(?:\s+(?:Ltd\.?|Limited|PLC|Group|Bangladesh|Authority|Commission))?)",
     )
     for pat in patterns:
         m = re.search(pat, text)
         if m:
             candidate = m.group(1).strip(" .,-|")
-            if candidate and not is_aggregator_company(candidate) and candidate.lower() not in ("dhaka", "bangladesh", "facebook"):
+            if candidate and not is_aggregator_company(candidate, config) and candidate.lower() not in ("dhaka", "bangladesh", "facebook"):
                 return candidate
     return None
 
 
-def enrich_aggregator_job(job: dict) -> dict:
-    if job["source"] != "LinkedIn" or not is_aggregator_company(job["company"]):
+def enrich_aggregator_job(job: dict, config: dict) -> dict:
+    if job["source"] != "LinkedIn" or not is_aggregator_company(job["company"], config):
         return job
 
     numeric_id = job["job_id"].replace("li_", "")
@@ -613,7 +456,7 @@ def enrich_aggregator_job(job: dict) -> dict:
                         )
                         if title_match:
                             extracted_role, extracted_comp = title_match.group(1).strip(), title_match.group(2).strip()
-                            if extracted_comp and not is_aggregator_company(extracted_comp):
+                            if extracted_comp and not is_aggregator_company(extracted_comp, config):
                                 job["company"] = extracted_comp
                             if extracted_role:
                                 job["title"] = extracted_role
@@ -629,8 +472,8 @@ def enrich_aggregator_job(job: dict) -> dict:
 
     if snippets:
         job["snippet"] = " || ".join(snippets)[:1100]
-        if is_aggregator_company(job["company"]):
-            job["company"] = guess_company_from_text(job["snippet"]) or "Confidential (via NextJobz)"
+        if is_aggregator_company(job["company"], config):
+            job["company"] = guess_company_from_text(job["snippet"], config) or "Confidential (via Aggregator)"
 
     time.sleep(random.uniform(1.2, 2.2))
     return job
@@ -677,10 +520,10 @@ def enrich_and_translate_govt_job(job: dict, config: dict) -> dict:
     return job
 
 
-def domain_to_name(url: str) -> str:
+def domain_to_name(url: str, config: dict) -> str:
     host = urlparse(url).netloc.lower().replace("www.", "")
-    for dom, friendly in FRIENDLY_DOMAIN_NAMES.items():
-        if dom in host:
+    for dom, friendly in config.get("domain_display_names", {}).items():
+        if dom.lower() in host:
             return friendly
     parts = host.split(".")
     if host.endswith(".bdjobs.com") and len(parts) >= 3:
@@ -689,8 +532,8 @@ def domain_to_name(url: str) -> str:
         return f"{parts[0].upper()} (Teletalk)"
     if host.endswith(".gov.bd") and len(parts) >= 3:
         return f"{parts[0].upper()} (Govt)"
-    if "taleo.net" in host:
-        return parts[0].title()
+    if any(ats in host for ats in ("taleo.net", "freshteam.com", "recruitee.com")):
+        return parts[0].replace("-", " ").title()
     return parts[0].replace("-", " ").title() if parts else "Portal"
 
 
@@ -699,7 +542,8 @@ def run_ddgs_query(query: str, timelimit: str | None = "w", max_results: int = 8
         kwargs = {"max_results": max_results}
         if timelimit:
             kwargs["timelimit"] = timelimit
-        return DDGS().text(query, **kwargs) or []
+        with DDGS() as ddgs:
+            return list(ddgs.text(query, **kwargs) or [])
     except Exception as e:
         print(f"[WebSearch] Skipped query ({e})")
         return []
@@ -708,22 +552,155 @@ def run_ddgs_query(query: str, timelimit: str | None = "w", max_results: int = 8
 
 
 # ==========================================
-# SOURCE 0: DIRECT CORPORATE CAREER PAGES
+# CHANNEL 1: STRUCTURED ATS APIS (RECRUITEE & SMARTRECRUITERS)
 # ==========================================
-def scan_direct_career_pages() -> list[dict]:
+def scan_structured_ats_portals(config: dict) -> list[dict]:
+    """Pulls live structured JSON listings from user-configured Recruitee and SmartRecruiters portals."""
     jobs = []
     today = now_dhaka().date()
+    sources = config.get("sources", {})
+    region_terms = [r.lower() for r in config.get("region_keywords", ["bangladesh", "dhaka"])]
+    default_loc = config.get("search_location", "Dhaka, Bangladesh")
+
+    # 1. Recruitee JSON API with HTML fallback
+    for cfg in sources.get("recruitee_portals", []):
+        company = cfg["company"]
+        base_url = cfg["base_url"].rstrip("/")
+        require_region = cfg.get("require_region_match", True)
+        api_url = f"{base_url}/api/offers/"
+        collected = 0
+
+        try:
+            resp = safe_get(api_url, timeout=15, extra_headers={"Accept": "application/json"})
+            if resp.status_code == 200:
+                for offer in resp.json().get("offers", []):
+                    if offer.get("status") not in (None, "published"):
+                        continue
+
+                    close_at = offer.get("close_time") or ""
+                    if close_at:
+                        parsed_close = parse_single_date(close_at[:10])
+                        if parsed_close and parsed_close < today:
+                            continue
+
+                    loc_blob = " ".join(
+                        str(offer.get(k) or "") for k in ("location", "city", "country", "state_name", "department")
+                    ).lower()
+                    is_remote = bool(offer.get("remote"))
+                    if require_region and not is_remote and not any(r in loc_blob for r in region_terms):
+                        continue
+
+                    title = (offer.get("title") or "").strip()
+                    careers_url = offer.get("careers_url") or f"{base_url}/o/{offer.get('slug', '')}"
+                    if not title or not careers_url:
+                        continue
+
+                    raw_desc = f"{offer.get('department') or ''} | {offer.get('description') or ''} {offer.get('requirements') or ''}"
+                    clean_desc = " ".join(BeautifulSoup(raw_desc, "html.parser").get_text(" ", strip=True).split())
+
+                    jobs.append({
+                        "job_id": f"rec_{offer.get('id') or abs(hash(careers_url))}",
+                        "source": "Recruitee ATS",
+                        "title": title[:160],
+                        "company": company,
+                        "location": offer.get("location") or default_loc,
+                        "snippet": clean_desc[:700],
+                        "url": careers_url,
+                        "verified_active": True,
+                    })
+                    collected += 1
+                print(f"[Recruitee API] {company}: found {collected} active offer(s)")
+                continue
+        except Exception as e:
+            print(f"[Recruitee API] {company} skipped ({e}), trying HTML fallback")
+
+        try:
+            resp = safe_get(base_url, timeout=15)
+            if resp.status_code == 200:
+                soup = BeautifulSoup(resp.text, "html.parser")
+                for a in soup.find_all("a", href=True):
+                    href = urljoin(base_url, a["href"]).split("?")[0]
+                    if "/o/" not in href:
+                        continue
+                    card = a.find_parent(["li", "tr", "div"])
+                    card_text = " ".join(card.get_text(" ", strip=True).split()) if card else a.get_text(" ", strip=True)
+                    if require_region and not any(r in card_text.lower() for r in (*region_terms, "remote")):
+                        continue
+                    title = " ".join(a.get_text(" ", strip=True).split())
+                    if len(title) > 3:
+                        jobs.append({
+                            "job_id": f"rec_html_{abs(hash(href))}",
+                            "source": "Direct Career Page",
+                            "title": title[:160],
+                            "company": company,
+                            "location": default_loc,
+                            "snippet": card_text[:600],
+                            "url": href,
+                        })
+        except Exception as e:
+            print(f"[Recruitee HTML] {company} error: {e}")
+
+    # 2. SmartRecruiters Public JSON API
+    for cfg in sources.get("smartrecruiters_portals", []):
+        company = cfg["company"]
+        cid = cfg["company_id"]
+        require_region = cfg.get("require_region_match", True)
+        api_url = f"https://api.smartrecruiters.com/v1/companies/{cid}/postings?limit=100"
+        collected = 0
+
+        try:
+            resp = safe_get(api_url, timeout=15, extra_headers={"Accept": "application/json"})
+            if resp.status_code == 200:
+                for item in resp.json().get("content", []):
+                    title = (item.get("name") or "").strip()
+                    pid = item.get("id")
+                    loc_obj = item.get("location") or {}
+                    loc_str = ", ".join(filter(None, [loc_obj.get("city"), loc_obj.get("country")]))
+                    if require_region and loc_str and not any(r in loc_str.lower() for r in (*region_terms, "bd", "remote")):
+                        continue
+                    if not title or not pid:
+                        continue
+                    dept = (item.get("department") or {}).get("label", "")
+                    exp = (item.get("experienceLevel") or {}).get("label", "")
+                    jobs.append({
+                        "job_id": f"sr_{pid}",
+                        "source": "SmartRecruiters ATS",
+                        "title": title[:160],
+                        "company": company,
+                        "location": loc_str or default_loc,
+                        "snippet": f"{dept} | {exp}".strip(" |"),
+                        "url": f"https://jobs.smartrecruiters.com/{cid}/{pid}",
+                        "verified_active": True,
+                    })
+                    collected += 1
+                print(f"[SmartRecruiters API] {company}: found {collected} active listing(s)")
+        except Exception as e:
+            print(f"[SmartRecruiters API] {company} error: {e}")
+
+    return jobs
+
+
+# ==========================================
+# CHANNEL 2: DIRECT STATIC HTML CAREER BOARDS
+# ==========================================
+def scan_direct_career_pages(config: dict) -> list[dict]:
+    jobs = []
+    today = now_dhaka().date()
+    region_terms = [r.lower() for r in config.get("region_keywords", ["bangladesh", "dhaka"])]
+    default_loc = config.get("search_location", "Dhaka, Bangladesh")
     generic_labels = {
         "apply", "apply now", "view details", "details", "read more",
         "more", "more details", "career", "careers", "home",
         "see more", "job portal", "all jobs", "log in", "create an account",
+        "view all open roles", "view open positions", "explore open jobs",
+        "see all jobs", "see available positions",
     }
 
-    for cfg in DIRECT_CAREER_PAGES:
+    for cfg in config.get("sources", {}).get("direct_career_pages", []):
         company = cfg["company"]
         page_url = cfg["url"]
         path_hints = tuple(h.lower() for h in cfg.get("job_path_hints", ()))
-        require_bd = cfg.get("require_bd_text", False)
+        require_region = cfg.get("require_region_match", False)
 
         try:
             resp = safe_get(page_url, timeout=15)
@@ -749,7 +726,7 @@ def scan_direct_career_pages() -> list[dict]:
                     card = card.parent
                 card_text = " ".join(card.get_text(" ", strip=True).split()) if card else link_text
 
-                if require_bd and not any(loc in f"{card_text} {href}".lower() for loc in ("bangladesh", "dhaka", "kushtia", "chattogram", "savar")):
+                if require_region and not any(r in f"{card_text} {href}".lower() for r in region_terms):
                     continue
 
                 title = ""
@@ -779,7 +756,7 @@ def scan_direct_career_pages() -> list[dict]:
                         "source": "Direct Career Page",
                         "title": title[:160],
                         "company": company,
-                        "location": "Dhaka, Bangladesh",
+                        "location": default_loc,
                         "snippet": card_text[:600],
                         "url": href,
                     }
@@ -793,68 +770,76 @@ def scan_direct_career_pages() -> list[dict]:
 
 
 # ==========================================
-# SOURCE 1: BANGLADESH BANK & BSC PORTAL (DIRECT)
+# CHANNEL 3: PUBLIC HTML TABLE PORTALS (CONFIG-DRIVEN)
 # ==========================================
-def scan_bangladesh_bank_direct() -> list[dict]:
+def scan_public_table_portals(config: dict) -> list[dict]:
+    """Parses tabular public-sector recruitment portals defined in config.json."""
     jobs = []
-    base_url = "https://erecruitment.bb.org.bd/onlineapp/joblist.php"
     today = now_dhaka().date()
+    default_loc = config.get("search_location", "Dhaka, Bangladesh")
 
-    try:
-        resp = safe_get(base_url, timeout=20)
-        if resp.status_code != 200:
-            print(f"[Bangladesh Bank] Direct scan HTTP {resp.status_code}")
-            return jobs
+    for cfg in config.get("sources", {}).get("public_table_portals", []):
+        base_url = cfg["url"]
+        source_label = cfg.get("source_label", "Public Recruitment Portal")
+        default_org = cfg.get("default_organization", "Public Authority")
+        is_govt = bool(cfg.get("is_govt", True))
 
-        soup = BeautifulSoup(resp.text, "html.parser")
-        for row in soup.select("tr"):
-            cells = [c.get_text(" ", strip=True) for c in row.find_all(["td", "th"])]
-            if len(cells) < 2:
+        try:
+            resp = safe_get(base_url, timeout=20)
+            if resp.status_code != 200:
+                print(f"[Table Portal] {source_label} HTTP {resp.status_code}")
                 continue
 
-            row_text = " | ".join(cells)
-            if "post name" in row_text.lower() or "job title" in row_text.lower() or cells[0].lower() == "sl":
-                continue
+            soup = BeautifulSoup(resp.text, "html.parser")
+            for row in soup.select("tr"):
+                cells = [c.get_text(" ", strip=True) for c in row.find_all(["td", "th"])]
+                if len(cells) < 2:
+                    continue
 
-            parsed_dates = extract_all_dates(row_text)
-            if parsed_dates and max(parsed_dates) < today:
-                continue
+                row_text = " | ".join(cells)
+                if any(h in row_text.lower() for h in ("post name", "job title")) or cells[0].lower() == "sl":
+                    continue
 
-            link_el = row.find("a", href=True)
-            href = urljoin(base_url, link_el["href"]) if link_el else base_url
-            if href.lower().startswith("javascript:"):
-                href = base_url
+                parsed_dates = extract_all_dates(row_text)
+                if parsed_dates and max(parsed_dates) < today:
+                    continue
 
-            non_date_cells = [c for c in cells if len(c) > 4 and not re.fullmatch(r"[\d\s/\-.:]+", c)]
-            if not non_date_cells:
-                continue
+                link_el = row.find("a", href=True)
+                href = urljoin(base_url, link_el["href"]) if link_el else base_url
+                if href.lower().startswith("javascript:"):
+                    href = base_url
 
-            title = non_date_cells[0]
-            company = non_date_cells[1] if len(non_date_cells) > 1 and "apply" not in non_date_cells[1].lower() else "Bangladesh Bank / BSC"
-            if "bank" not in company.lower():
-                company = "Bangladesh Bank / BSC"
+                non_date_cells = [c for c in cells if len(c) > 4 and not re.fullmatch(r"[\d\s/\-.:]+", c)]
+                if not non_date_cells:
+                    continue
 
-            jobs.append({
-                "job_id": f"bb_{abs(hash(title + company))}",
-                "source": "Bangladesh Bank Portal",
-                "title": title,
-                "company": company,
-                "location": "Dhaka, Bangladesh",
-                "snippet": f"Bangladesh Bank e-Recruitment Circular: {row_text}",
-                "url": href,
-                "is_govt": True,
-                "verified_active": True,
-            })
-    except Exception as e:
-        print(f"[Bangladesh Bank] Direct scan error: {e}")
+                title = non_date_cells[0]
+                org = non_date_cells[1] if len(non_date_cells) > 1 and "apply" not in non_date_cells[1].lower() else default_org
+
+                jobs.append({
+                    "job_id": f"tbl_{abs(hash(title + org + base_url))}",
+                    "source": source_label,
+                    "title": title,
+                    "company": org,
+                    "location": default_loc,
+                    "snippet": f"{source_label}: {row_text}",
+                    "url": href,
+                    "is_govt": is_govt,
+                    "verified_active": True,
+                })
+        except Exception as e:
+            print(f"[Table Portal] Error on {source_label}: {e}")
 
     return jobs
 
 
 # ==========================================
-# SOURCE 2: LINKEDIN (PUBLIC, LAST 24 HOURS)
+# CHANNEL 4: LINKEDIN (PUBLIC 24-HOUR FEED)
 # ==========================================
 def scan_linkedin(config: dict) -> list[dict]:
+    if not config.get("sources", {}).get("enable_linkedin", True):
+        return []
+
     jobs = []
     search_location = config.get("search_location", "Dhaka, Bangladesh")
     for kw in config.get("search_keywords", []):
@@ -879,9 +864,8 @@ def scan_linkedin(config: dict) -> list[dict]:
                     continue
 
                 raw_url = link_el["href"].split("?")[0]
-                job_id = f"li_{raw_url.rstrip('/').split('-')[-1]}"
                 jobs.append({
-                    "job_id": job_id,
+                    "job_id": f"li_{raw_url.rstrip('/').split('-')[-1]}",
                     "source": "LinkedIn",
                     "title": title_el.get_text(strip=True),
                     "company": company_el.get_text(strip=True) if company_el else "Unknown Company",
@@ -897,7 +881,7 @@ def scan_linkedin(config: dict) -> list[dict]:
 
 
 # ==========================================
-# SOURCE 3: BDJOBS (CONFIGURED CATEGORY API + HTML FALLBACK)
+# CHANNEL 5: BDJOBS (CATEGORY API + HTML FALLBACK)
 # ==========================================
 def _ci_get(d: dict, *keys: str, default: str = "") -> str:
     lower_map = {k.lower(): v for k, v in d.items()}
@@ -909,8 +893,10 @@ def _ci_get(d: dict, *keys: str, default: str = "") -> str:
 
 
 def scan_bdjobs(config: dict) -> list[dict]:
-    jobs = []
-    seen_ids = set()
+    if not config.get("sources", {}).get("enable_bdjobs", True):
+        return []
+
+    jobs, seen_ids = [], set()
     today = now_dhaka().date()
     bd_headers = {
         "Referer": "https://jobs.bdjobs.com/",
@@ -918,8 +904,7 @@ def scan_bdjobs(config: dict) -> list[dict]:
         "Accept": "application/json, text/plain, */*",
     }
 
-    fcat_pages = config.get("bdjobs_categories", [["", 2]])
-    for fcat, max_pg in fcat_pages:
+    for fcat, max_pg in config.get("bdjobs_categories", [["", 2]]):
         for pg in range(1, int(max_pg) + 1):
             cat_param = f"&fcat={fcat}" if fcat else ""
             api_url = (
@@ -971,7 +956,6 @@ def scan_bdjobs(config: dict) -> list[dict]:
             except Exception as e:
                 print(f"[Bdjobs API] fcat={fcat or 'all'} pg={pg} skipped ({e})")
                 break
-
             time.sleep(0.35)
 
     if not jobs:
@@ -981,7 +965,6 @@ def scan_bdjobs(config: dict) -> list[dict]:
                 resp = safe_get(url, timeout=15)
                 if resp.status_code != 200:
                     continue
-
                 soup = BeautifulSoup(resp.text, "html.parser")
                 for card in soup.select("div.sout-jobs-wrapper, div.norm-jobs-wrapper, div.job-card"):
                     link_el = card.select_one("a[href*='jobdetails']")
@@ -1009,17 +992,20 @@ def scan_bdjobs(config: dict) -> list[dict]:
 
 
 # ==========================================
-# SOURCE 4: CAREERJET BD
+# CHANNEL 6: CAREERJET AGGREGATOR
 # ==========================================
 def scan_careerjet(config: dict) -> list[dict]:
+    if not config.get("sources", {}).get("enable_careerjet", True):
+        return []
+
     jobs = []
+    city = config.get("search_city", "Dhaka")
     for kw in config.get("search_keywords", []):
-        url = f"https://www.careerjet.com.bd/search/jobs?s={quote_plus(kw)}&l=Dhaka&sort=date"
+        url = f"https://www.careerjet.com.bd/search/jobs?s={quote_plus(kw)}&l={quote_plus(city)}&sort=date"
         try:
             resp = safe_get(url, timeout=15)
             if resp.status_code != 200:
                 continue
-
             soup = BeautifulSoup(resp.text, "html.parser")
             for card in soup.select("article.job"):
                 link_el = card.select_one("h2 a")
@@ -1033,7 +1019,7 @@ def scan_careerjet(config: dict) -> list[dict]:
                     "source": "Careerjet",
                     "title": link_el.get_text(" ", strip=True),
                     "company": comp_el.get_text(" ", strip=True) if comp_el else "Unknown Company",
-                    "location": loc_el.get_text(" ", strip=True) if loc_el else "Dhaka",
+                    "location": loc_el.get_text(" ", strip=True) if loc_el else city,
                     "snippet": "",
                     "url": href,
                 })
@@ -1044,99 +1030,84 @@ def scan_careerjet(config: dict) -> list[dict]:
 
 
 # ==========================================
-# SOURCES 5-10: SCOPED PORTAL, MNC, SPOTLIGHT, SOCIAL & GOVT SCANNERS
+# CHANNELS 7-11: CONFIG-DRIVEN ATS, DOMAIN, SPOTLIGHT, SOCIAL & GOVT SCANNERS
 # ==========================================
-def scan_bank_portals(config: dict) -> list[dict]:
+def scan_global_ats_domains(config: dict) -> list[dict]:
+    """Scans global ATS platforms & international portals strictly scoped to configured region keywords."""
     jobs = []
+    domains = config.get("sources", {}).get("global_ats_domains", [])
+    region_terms = config.get("region_keywords", ["Bangladesh", "Dhaka"])
+    region_clause = build_or_clause(region_terms, fallback="Bangladesh")
     role_clause = build_or_clause(config.get("portal_role_terms", config.get("search_keywords", [])[:6]))
-    for i in range(0, len(BANK_DOMAINS), 3):
-        chunk = BANK_DOMAINS[i : i + 3]
-        site_clause = " OR ".join(f"site:{d}" for d in chunk)
-        loc_clause = ' ("Bangladesh" OR "Dhaka")' if any("standardchartered" in d or "hsbc" in d for d in chunk) else ""
-        for r in run_ddgs_query(f"({site_clause}){loc_clause} {role_clause}", timelimit="m", max_results=8):
-            href, title = r.get("href", ""), r.get("title", "").strip()
-            if not href or not title:
-                continue
-            snippet = r.get("body", "")[:250]
-            if ("standardchartered" in href.lower() or "hsbc" in href.lower()) and not any(
-                w in f"{title} {snippet} {href}".lower() for w in ("bangladesh", "dhaka")
-            ):
-                continue
-            jobs.append({
-                "job_id": f"bank_{abs(hash(href))}",
-                "source": "Bank Portal",
-                "title": title,
-                "company": domain_to_name(href),
-                "location": "Dhaka, Bangladesh",
-                "snippet": snippet,
-                "url": href,
-            })
-    return jobs
+    default_loc = config.get("search_location", "Dhaka, Bangladesh")
 
-
-def scan_global_mnc_portals(config: dict) -> list[dict]:
-    jobs = []
-    role_clause = build_or_clause(config.get("portal_role_terms", config.get("search_keywords", [])[:6]))
-    for i in range(0, len(GLOBAL_MNC_DOMAINS), 3):
-        chunk = GLOBAL_MNC_DOMAINS[i : i + 3]
+    for i in range(0, len(domains), 3):
+        chunk = domains[i : i + 3]
         site_clause = " OR ".join(f"site:{d}" for d in chunk)
-        for r in run_ddgs_query(f'({site_clause}) ("Bangladesh" OR "Dhaka") {role_clause}', timelimit="m", max_results=8):
+        for r in run_ddgs_query(f"({site_clause}) {region_clause} {role_clause}", timelimit="m", max_results=8):
             href, title = r.get("href", ""), r.get("title", "").strip()
             if not href or not title:
                 continue
             snippet = r.get("body", "")[:300]
-            if not any(w in f"{title} {snippet} {href}".lower() for w in ("bangladesh", "dhaka", "chattogram", "sylhet", "kushtia")):
+            if not any(rt.lower() in f"{title} {snippet} {href}".lower() for rt in region_terms):
                 continue
             jobs.append({
-                "job_id": f"mnc_{abs(hash(href))}",
-                "source": "MNC Portal",
+                "job_id": f"ats_{abs(hash(href))}",
+                "source": "Global ATS Portal",
                 "title": title,
-                "company": domain_to_name(href),
-                "location": "Dhaka, Bangladesh",
+                "company": guess_company_from_text(f"{title} {snippet}", config) or domain_to_name(href, config),
+                "location": default_loc,
                 "snippet": snippet,
                 "url": href,
             })
     return jobs
 
 
-def scan_local_company_portals(config: dict) -> list[dict]:
+def scan_target_domains(config: dict) -> list[dict]:
+    """Scans user-defined local employer domains and static job mirrors from config.json."""
     jobs = []
+    sources = config.get("sources", {})
+    domains = list(sources.get("target_company_domains", [])) + list(sources.get("mirror_domains", []))
     role_clause = build_or_clause(config.get("portal_role_terms", config.get("search_keywords", [])[:6]))
-    for i in range(0, len(LOCAL_COMPANY_DOMAINS), 3):
-        chunk = LOCAL_COMPANY_DOMAINS[i : i + 3]
+    default_loc = config.get("search_location", "Dhaka, Bangladesh")
+
+    for i in range(0, len(domains), 3):
+        chunk = domains[i : i + 3]
         site_clause = " OR ".join(f"site:{d}" for d in chunk)
         for r in run_ddgs_query(f"({site_clause}) {role_clause}", timelimit="m", max_results=8):
             href, title = r.get("href", ""), r.get("title", "").strip()
             if not href or not title:
                 continue
             snippet = r.get("body", "")[:300]
-            company = domain_to_name(href)
-            if is_mirror_url(href):
-                company = guess_company_from_text(f"{title} {snippet}") or company
+            company = domain_to_name(href, config)
+            if is_mirror_url(href, config):
+                company = guess_company_from_text(f"{title} {snippet}", config) or company
             jobs.append({
-                "job_id": f"comp_{abs(hash(href))}",
+                "job_id": f"dom_{abs(hash(href))}",
                 "source": "Company Portal",
                 "title": title,
                 "company": company,
-                "location": "Dhaka, Bangladesh",
+                "location": default_loc,
                 "snippet": snippet,
                 "url": href,
             })
     return jobs
 
 
-def scan_big_company_spotlights(config: dict) -> list[dict]:
+def scan_employer_spotlights(config: dict) -> list[dict]:
+    """Weekly sweep for user-defined employer watchlists to catch cross-posted vacancies."""
     jobs = []
     year = now_dhaka().year
+    groups = config.get("sources", {}).get("employer_spotlight_groups", [])
+    region_clause = build_or_clause(config.get("region_keywords", ["Dhaka", "Bangladesh"]))
     role_clause = build_or_clause(config.get("portal_role_terms", config.get("search_keywords", [])[:6]))
-    employer_groups = [
-        ("MGH Group", "Meghna Group", "Rancon", "bKash", "Pathao", "Nagad"),
-        ("Chevron", "DHL", "JTI", "Uber", "Marico", "Nestle", "Reckitt"),
-        ("Unilever", "Grameenphone", "Robi", "Banglalink", "BAT Bangladesh"),
-    ]
-    for group in employer_groups:
-        emp_clause = build_or_clause(list(group))
-        query = f'{emp_clause} ("Dhaka" OR "Bangladesh") {role_clause} ("hiring" OR "circular" OR "apply" OR "vacancy") {year}'
+    default_loc = config.get("search_location", "Dhaka, Bangladesh")
+
+    for group in groups:
+        if not group:
+            continue
+        emp_clause = build_or_clause(group)
+        query = f'{emp_clause} {region_clause} {role_clause} ("hiring" OR "circular" OR "apply" OR "vacancy") {year}'
         for r in run_ddgs_query(query, timelimit="w", max_results=8):
             href, title = r.get("href", ""), r.get("title", "").strip()
             if not href or not title:
@@ -1144,10 +1115,10 @@ def scan_big_company_spotlights(config: dict) -> list[dict]:
             snippet = r.get("body", "")[:300]
             jobs.append({
                 "job_id": f"spot_{abs(hash(href))}",
-                "source": "Employer Spotlight",
+                "source": "Employer Watchlist",
                 "title": title,
-                "company": guess_company_from_text(f"{title} {snippet}") or domain_to_name(href),
-                "location": "Dhaka, Bangladesh",
+                "company": guess_company_from_text(f"{title} {snippet}", config) or domain_to_name(href, config),
+                "location": default_loc,
                 "snippet": snippet,
                 "url": href,
             })
@@ -1155,11 +1126,17 @@ def scan_big_company_spotlights(config: dict) -> list[dict]:
 
 
 def scan_facebook_jobs(config: dict) -> list[dict]:
+    if not config.get("sources", {}).get("enable_facebook", True):
+        return []
+
     jobs = []
+    city = config.get("search_city", "Dhaka")
+    default_loc = config.get("search_location", "Dhaka, Bangladesh")
     keywords = config.get("search_keywords", [])
+
     for i in range(0, min(len(keywords), 15), 5):
         kw_clause = build_or_clause(keywords[i : i + 5])
-        query = f'site:facebook.com "Dhaka" ("hiring" OR "vacancy" OR "apply" OR "circular") {kw_clause}'
+        query = f'site:facebook.com "{city}" ("hiring" OR "vacancy" OR "apply" OR "circular") {kw_clause}'
         for r in run_ddgs_query(query, timelimit="w", max_results=8):
             href, title = r.get("href", ""), r.get("title", "").strip()
             if not href or not title:
@@ -1169,8 +1146,8 @@ def scan_facebook_jobs(config: dict) -> list[dict]:
                 "job_id": f"fb_{abs(hash(href))}",
                 "source": "Facebook",
                 "title": title,
-                "company": guess_company_from_text(f"{title} {snippet}") or "Facebook Post",
-                "location": "Dhaka, Bangladesh",
+                "company": guess_company_from_text(f"{title} {snippet}", config) or "Social Post",
+                "location": default_loc,
                 "snippet": snippet,
                 "url": href,
             })
@@ -1178,19 +1155,27 @@ def scan_facebook_jobs(config: dict) -> list[dict]:
 
 
 def scan_govt_jobs(config: dict) -> list[dict]:
+    sources = config.get("sources", {})
+    if not sources.get("enable_govt_circulars", True):
+        return []
+
     jobs = []
     year = now_dhaka().year
-    govt_domains = config.get("govt_domains", ["bpsc.gov.bd", "alljobs.teletalk.com.bd", "teletalk.com.bd"])
+    default_loc = config.get("search_location", "Dhaka, Bangladesh")
+    govt_domains = sources.get("govt_domains", ["bpsc.gov.bd", "alljobs.teletalk.com.bd", "teletalk.com.bd"])
+    tracker_domains = sources.get("govt_tracker_domains", ["biddabari.com", "exambd.com", "ziggasa.com", "bdgovtjob.net"])
     en_clause = build_or_clause(config.get("govt_keywords_en", ["Officer", "Assistant Director"]))
     bn_clause = build_or_clause(config.get("govt_keywords_bn", ["নিয়োগ বিজ্ঞপ্তি", "কর্মকর্তা"]))
-    site_clause = " OR ".join(f"site:{d}" for d in govt_domains)
 
-    govt_queries = [
-        f'({site_clause}) {en_clause} {year}',
-        f'(site:teletalk.com.bd OR site:alljobs.teletalk.com.bd) {en_clause}',
-        f'site:gov.bd "নিয়োগ বিজ্ঞপ্তি" {bn_clause} {year}',
-        f'(site:biddabari.com OR site:exambd.com OR site:ziggasa.com OR site:bdgovtjob.net) ({en_clause} OR {bn_clause}) {year}',
-    ]
+    govt_queries = []
+    if govt_domains:
+        site_clause = " OR ".join(f"site:{d}" for d in govt_domains)
+        govt_queries.append(f"({site_clause}) {en_clause} {year}")
+    govt_queries.append(f'site:gov.bd "নিয়োগ বিজ্ঞপ্তি" {bn_clause} {year}')
+    if tracker_domains:
+        tracker_clause = " OR ".join(f"site:{d}" for d in tracker_domains)
+        govt_queries.append(f"({tracker_clause}) ({en_clause} OR {bn_clause}) {year}")
+
     for query in govt_queries:
         for r in run_ddgs_query(query, timelimit="m", max_results=10):
             href, title = r.get("href", ""), r.get("title", "").strip()
@@ -1198,10 +1183,10 @@ def scan_govt_jobs(config: dict) -> list[dict]:
                 continue
             jobs.append({
                 "job_id": f"gov_{abs(hash(href))}",
-                "source": "Govt Circular",
+                "source": "Public Circular",
                 "title": title,
-                "company": domain_to_name(href),
-                "location": "Dhaka, Bangladesh",
+                "company": domain_to_name(href, config),
+                "location": default_loc,
                 "snippet": r.get("body", "")[:350],
                 "url": href,
                 "is_govt": True,
@@ -1210,7 +1195,7 @@ def scan_govt_jobs(config: dict) -> list[dict]:
 
 
 # ==========================================
-# PURE-PYTHON CONFIG-DRIVEN SCORING ENGINE
+# DETERMINISTIC CONFIG-DRIVEN SCORING ENGINE
 # ==========================================
 def filter_jobs_python(jobs: list[dict], config: dict) -> list[dict]:
     non_job_pattern = re.compile(
@@ -1219,7 +1204,7 @@ def filter_jobs_python(jobs: list[dict], config: dict) -> list[dict]:
     )
 
     category_rules: dict[str, list[str]] = config.get("category_rules", {})
-    govt_cat = config.get("govt_category_name", "Government Jobs")
+    govt_cat = config.get("govt_category_name", "Public Sector")
     govt_domain_terms = [t.lower() for t in config.get("govt_domain_terms", [])]
     skills = [s.lower() for s in config.get("skills", [])]
     boost_terms = [b.lower() for b in config.get("boost_terms", [])]
@@ -1284,7 +1269,7 @@ def send_telegram(message: str):
                 "chat_id": chat_id,
                 "text": chunk,
                 "parse_mode": "HTML",
-                "disable_web_page_preview": True,
+                "link_preview_options": {"is_disabled": True},
             },
             timeout=15,
         )
@@ -1314,23 +1299,23 @@ def build_digest(matched_jobs: list[dict], digest_title: str) -> str:
 
 
 # ==========================================
-# MAIN DAILY RUNNER
+# MAIN DAILY PIPELINE
 # ==========================================
 def main():
     init_db()
     config = load_config(CONFIG_PATH)
 
-    print("Running 11-channel ingestion pipeline...")
+    print("Running multi-channel config-driven ETL pipeline...")
     raw_jobs = []
-    raw_jobs.extend(scan_direct_career_pages())
-    raw_jobs.extend(scan_bangladesh_bank_direct())
+    raw_jobs.extend(scan_structured_ats_portals(config))
+    raw_jobs.extend(scan_direct_career_pages(config))
+    raw_jobs.extend(scan_public_table_portals(config))
     raw_jobs.extend(scan_linkedin(config))
     raw_jobs.extend(scan_bdjobs(config))
     raw_jobs.extend(scan_careerjet(config))
-    raw_jobs.extend(scan_bank_portals(config))
-    raw_jobs.extend(scan_global_mnc_portals(config))
-    raw_jobs.extend(scan_local_company_portals(config))
-    raw_jobs.extend(scan_big_company_spotlights(config))
+    raw_jobs.extend(scan_global_ats_domains(config))
+    raw_jobs.extend(scan_target_domains(config))
+    raw_jobs.extend(scan_employer_spotlights(config))
     raw_jobs.extend(scan_facebook_jobs(config))
     raw_jobs.extend(scan_govt_jobs(config))
 
@@ -1349,7 +1334,7 @@ def main():
     print(f"Enriching {len(candidates)} new candidates...")
     enriched_candidates = []
     for job in candidates:
-        job = enrich_aggregator_job(job)
+        job = enrich_aggregator_job(job, config)
         job = enrich_and_translate_govt_job(job, config)
         if job.get("is_closed"):
             log_job(job, status="expired")
