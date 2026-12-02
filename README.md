@@ -12,12 +12,15 @@ A serverless Python ETL and monitoring pipeline that tracks active corporate, ba
 ## Live Output & Production Proof
 
 ### Daily Categorized Telegram Digest
-<img width="451" height="856" alt="digest-preview png" src="https://github.com/user-attachments/assets/6849a49a-b1ea-47e7-8c16-88f70d7c8958" />
+<img width="451" height="856" alt="digest-preview" src="https://github.com/user-attachments/assets/c5f4a749-fbd8-4fd7-9487-164cace0d936" />
 
 
 ### Automated Daily CI/CD Runs (GitHub Actions)
-<img width="1240" height="407" alt="actions-proof png" src="https://github.com/user-attachments/assets/e336bd5b-9a91-43ab-a2a5-cfacebd8ed06" />
+<img width="1240" height="407" alt="actions-proof" src="https://github.com/user-attachments/assets/f371f878-a4fa-444a-bccc-55c9e494194f" />
 
+
+### Production Workflow Repository
+<img width="1381" height="516" alt="production-repository" src="https://github.com/user-attachments/assets/1123e713-a4bb-4986-a0c5-d27656201e28" />
 
 ---
 
