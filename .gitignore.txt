@@ -1,0 +1,36 @@
+# Private configs & credentials
+.env
+.env.*
+!.env.example
+config.json
+profile.json
+
+# SQLite state & local databases
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Personal documents & one-off test scripts
+resume.pdf
+*resume*.pdf
+*cv*.pdf
+send_demo.py
+*.log
+
+# Python environments & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# IDE & OS clutter
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
