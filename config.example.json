@@ -1,0 +1,192 @@
+{
+  "digest_title": "Daily Job Monitoring Digest",
+  "search_location": "Dhaka, Bangladesh",
+  "search_city": "Dhaka",
+  "region_keywords": [
+    "Bangladesh",
+    "Dhaka"
+  ],
+  "allowed_locations": [
+    "dhaka",
+    "remote",
+    "anywhere in bangladesh",
+    "bangladesh",
+    "work from home",
+    "ঢাকা"
+  ],
+  "search_keywords": [
+    "Supply Chain Executive",
+    "Procurement Officer",
+    "HR Executive",
+    "Operations Coordinator",
+    "Admin Officer"
+  ],
+  "portal_role_terms": [
+    "Supply Chain",
+    "Procurement",
+    "Human Resources",
+    "Operations",
+    "Administration"
+  ],
+  "bdjobs_categories": [
+    ["", 2]
+  ],
+  "excluded_title_words": [
+    "intern",
+    "internship",
+    "part-time",
+    "freelance",
+    "driver",
+    "security",
+    "cleaner"
+  ],
+  "blacklist_companies": [],
+  "skills": [
+    "ERP",
+    "SAP",
+    "Inventory Management",
+    "HRIS",
+    "Vendor Management"
+  ],
+  "boost_terms": [
+    "entry level",
+    "fresh graduate",
+    "0-2 years",
+    "bachelor"
+  ],
+  "min_match_score": 3,
+  "sources": {
+    "enable_linkedin": true,
+    "enable_bdjobs": true,
+    "enable_careerjet": true,
+    "enable_facebook": true,
+    "enable_govt_circulars": true,
+    "aggregator_names": [
+      "nextjobz",
+      "bdjobs",
+      "skill.jobs",
+      "dhakacareers",
+      "jobxprss"
+    ],
+    "recruitee_portals": [
+      {
+        "company": "Example Corp",
+        "base_url": "https://careers.example-corp.com",
+        "require_region_match": true
+      }
+    ],
+    "smartrecruiters_portals": [
+      {
+        "company": "Example Logistics Ltd",
+        "company_id": "example-logistics-slug",
+        "require_region_match": true
+      }
+    ],
+    "direct_career_pages": [
+      {
+        "company": "Example Holdings",
+        "url": "https://example-holdings.com/careers",
+        "job_path_hints": ["/careers/", "/jobs/"],
+        "require_region_match": false
+      }
+    ],
+    "public_table_portals": [
+      {
+        "source_label": "Public Recruitment Board",
+        "default_organization": "Public Recruitment Authority",
+        "url": "https://recruitment.example.gov.bd/joblist",
+        "is_govt": true
+      }
+    ],
+    "global_ats_domains": [
+      "boards.greenhouse.io",
+      "jobs.lever.co",
+      "myworkdayjobs.com",
+      "careers.smartrecruiters.com",
+      "recruitee.com",
+      "apply.workable.com",
+      "jobs.ashbyhq.com",
+      "freshteam.com"
+    ],
+    "target_company_domains": [
+      "careers.example-corp.com",
+      "jobs.example-group.com"
+    ],
+    "mirror_domains": [
+      "dohaj.com",
+      "tbsgraduates.net",
+      "dhakacareers.com"
+    ],
+    "employer_spotlight_groups": [
+      ["Example Corp A", "Example Group B", "Example Holdings C"]
+    ],
+    "govt_domains": [
+      "bpsc.gov.bd",
+      "alljobs.teletalk.com.bd",
+      "teletalk.com.bd"
+    ],
+    "govt_tracker_domains": [
+      "biddabari.com",
+      "exambd.com",
+      "ziggasa.com",
+      "bdgovtjob.net"
+    ]
+  },
+  "domain_display_names": {
+    "careers.example-corp.com": "Example Corp",
+    "jobs.example-group.com": "Example Group"
+  },
+  "known_employers": [
+    "Example Corp",
+    "Example Group",
+    "Example Holdings"
+  ],
+  "govt_category_name": "Public Sector",
+  "govt_keywords_en": [
+    "Officer",
+    "Assistant Director",
+    "Coordinator"
+  ],
+  "govt_keywords_bn": [
+    "নিয়োগ বিজ্ঞপ্তি",
+    "কর্মকর্তা",
+    "সহকারী পরিচালক"
+  ],
+  "govt_domain_terms": [
+    "administration",
+    "operations",
+    "logistics",
+    "assistant director",
+    "grade-9",
+    "grade-10"
+  ],
+  "bangla_glossary": {
+    "সহকারী পরিচালক": "Assistant Director",
+    "প্রশাসনিক কর্মকর্তা": "Administrative Officer"
+  },
+  "category_rules": {
+    "Supply Chain & Operations": [
+      "supply chain",
+      "procurement",
+      "logistics",
+      "inventory",
+      "operations coordinator",
+      "vendor management"
+    ],
+    "HR & Administration": [
+      "human resources",
+      "hr executive",
+      "talent acquisition",
+      "admin officer",
+      "administration",
+      "hris"
+    ],
+    "Public Sector": [
+      "assistant director",
+      "administrative officer",
+      "officer",
+      "grade-9",
+      "grade-10"
+    ]
+  }
+}
