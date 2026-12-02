@@ -5,7 +5,7 @@
 ![Filter](https://img.shields.io/badge/Filtering-Config--Driven%20Python%20Rules-brightgreen)
 ![Schedule](https://img.shields.io/badge/Automation-Daily%20CI%2FCD%20(GitHub%20Actions)-orange)
 
-A serverless, config-driven Python ETL and monitoring pipeline that aggregates active private-sector and public-sector job openings every evening at 9:00 PM (UTC+6). It pulls from structured ATS APIs, direct HTML career boards, REST endpoints, and scoped search feeds, unpacks syndicated aggregator links, translates Bangla notices into English, scores matches deterministically against a user-defined `config.json` (zero LLM API cost), and delivers deduplicated HTML digests via Telegram.
+A config-driven Python ETL and monitoring pipeline that aggregates active private-sector and public-sector job openings every evening at 9:00 PM (UTC+6). It pulls from structured ATS APIs, direct HTML career boards, REST endpoints, and scoped search feeds, unpacks syndicated aggregator links, translates Bangla notices into English, scores matches deterministically against a user-defined `config.json`, and delivers deduplicated HTML digests via Telegram.
 
 ---
 
