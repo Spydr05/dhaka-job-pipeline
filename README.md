@@ -29,7 +29,7 @@ A serverless, config-driven Python ETL and monitoring pipeline that tracks activ
 
 | Channel | Coverage & Extraction Method |
 |---|---|
-| **Direct Corporate Career Boards** | Card-by-card HTML scraping of major employer career portals (Eskayef, Robi Axiata, BAT Bangladesh, Pathao, Square Pharmaceuticals, Renata PLC) with per-card deadline parsing |
+| **Direct Corporate Career Boards** | Card-by-card HTML scraping of major employer career portals (Eskayef, Robi Axiata, BAT Bangladesh, Pathao, Square Pharmaceuticals, Renata PLC, etc.) with per-card deadline parsing |
 | **Bangladesh Bank & BSC Portal** | Direct HTML table scraping of `erecruitment.bb.org.bd` for central bank and combined public-sector recruitment circulars |
 | **Bdjobs REST API** | Category-targeted JSON ingestion driven by user-configured category IDs (`fcat`), with static HTML fallback |
 | **LinkedIn** | 24-hour Dhaka job feed with automated unpacking of syndicated aggregator posts (e.g., NextJobz) to extract the actual hiring employer and deadline |
