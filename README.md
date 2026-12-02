@@ -5,7 +5,7 @@
 ![Filter](https://img.shields.io/badge/Filtering-Config--Driven%20Python%20Rules-brightgreen)
 ![Schedule](https://img.shields.io/badge/Automation-Daily%20CI%2FCD%20(GitHub%20Actions)-orange)
 
-A serverless, config-driven Python ETL and monitoring pipeline that tracks active corporate, banking, multinational, and Bangladesh government job openings every evening at 9:00 PM (UTC+6). It unpacks syndicated aggregator links, translates Bangla government circulars into English, scores roles deterministically against a user-defined `config.json` (zero LLM API cost), and delivers deduplicated HTML digests via Telegram.
+A serverless, config-driven Python ETL and monitoring pipeline that tracks active corporate, banking, multinational, and Bangladesh government job openings every evening at 9:00 PM (UTC+6). Unpacks syndicated aggregator links, translates Bangla government circulars into English, scores roles deterministically against a user-defined `config.json`, and delivers deduplicated HTML digests via Telegram.
 
 ---
 
